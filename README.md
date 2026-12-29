@@ -1,4 +1,36 @@
-# Scanner Binance · FastAPI + React + shadcn/ui + Zustand
+# Crypto Scanner V2 — Data engineering & analyse de marché
+
+## Vue d'ensemble
+
+Projet expérimental de data engineering et d'analyse de séries temporelles : collecte et conservation des données, calcul d'indicateurs, visualisation réactive et évaluation de signaux historiques.
+
+- API REST FastAPI et WebSockets.
+- Jobs de scan asynchrones et historique durable SQLite.
+- Interface React/TypeScript, exploration et replay.
+- Recherche expérimentale ML et protocoles de validation temporelle.
+- Contrats de données documentés et tests.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    A[Données Binance via CCXT] --> B[Ingestion et stockage SQLite]
+    B --> C[Indicateurs et moteur de scan]
+    C --> D[FastAPI REST et WebSockets]
+    D --> UI[React et Zustand]
+    B --> E[Replay et expérimentation]
+    E --> M[Évaluation et rapports]
+```
+
+**Stack :** Python · FastAPI · SQLite · CCXT · React · TypeScript · Zustand · pytest.
+
+**État :** analyse et expérimentation, sans exécution d'ordres. Certaines phases et variantes restent incomplètes ; voir l'audit et la documentation de recherche ci-dessous. Aucun rendement ou résultat de production n'est garanti.
+
+[Architecture backend](docs/backend/architecture.md) · [Contrats API](docs/backend/api-reference.md) · [Audit d'implémentation](docs/PHASES_IMPLEMENTATION_AUDIT.md) · [Contexte actuel](docs/CURRENT_APP_STATE_FOR_AI.md)
+
+---
+
+## Guide technique
 
 Le dépôt fournit scanner, marché live, replay historique et un socle
 d’expérimentation, sans exécution d’ordres. Les quatre phases ne sont pas toutes
